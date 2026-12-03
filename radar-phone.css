@@ -88,3 +88,7 @@
 .rt-phone-dock{background:#ffffff38;border:1px solid #ffffff52;backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffff45,0 8px 20px #0003}
 .rt-phone-panel{transform:scale(.08);transform-origin:var(--origin-x,50%) var(--origin-y,70%);opacity:0;pointer-events:none;transition:transform .48s cubic-bezier(.18,.84,.2,1),opacity .28s ease}.rt-phone-panel.open{transform:scale(1);opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.rt-phone-panel{transition:none!important}.rt-app{transition:none!important}}
+
+/* Remove date/time widget from the phone home screen as requested. */
+.rt-phone-widget{display:none!important}
+.rt-phone-main{padding-top:48px}
