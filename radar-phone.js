@@ -1,19 +1,91 @@
-(()=>{const phone=document.getElementById('rt-device'),grid=document.getElementById('rt-apps'),panel=document.getElementById('rt-phone-panel'),swipe=document.getElementById('rt-swipe');if(!phone||!grid||!panel||!swipe)return;
-const apps=[['Radar de Produtos','radar','#087dff','◉'],['Ofertas','ofertas','#06a8bd','✦'],['Cupons','cupons','#7c3aed','%'],['Instagram','instagram','#bf3c91','◎'],['Novidades','novidades','#148a6b','✧']];
-for(const [label,id,color,symbol] of apps){const b=document.createElement('button');b.type='button';b.className='rt-app';b.dataset.rtApp=id;const ico=document.createElement('span');ico.className='rt-app-icon';ico.style.setProperty('--app-color',color);const glyph=document.createElement('span');glyph.className='rt-glyph';glyph.textContent=symbol;ico.append(glyph);b.append(ico,document.createTextNode(label));grid.append(b)}
-const title=document.getElementById('rt-panel-title'),body=document.getElementById('rt-panel-body'),link=document.getElementById('rt-panel-link'),kicker=document.getElementById('rt-panel-kicker'),island=document.getElementById('rt-island');
-function show(id,app){if(app){const a=app.getBoundingClientRect(),s=phone.querySelector('.rt-phone-screen').getBoundingClientRect();phone.style.setProperty('--origin-x',((a.left+a.width/2-s.left)/s.width*100)+'%');phone.style.setProperty('--origin-y',((a.top+a.height/2-s.top)/s.height*100)+'%')}let target='#catalogo',action='Explorar produtos',heading='Radar de ofertas',copy='Confira os produtos selecionados pela RADAR TECH. Preços e condições são definidos pelos vendedores.';if(id==='cupons'){heading='Cupons';copy='Ainda não há um cupom confirmado. Confira esta seção para novidades.';target='#cupons';action='Ver área de cupons'}else if(id==='curiosidades'){heading='Você sabia?';copy='O primeiro mouse de computador foi construído com uma estrutura de madeira na década de 1960.';action='Conhecer os produtos'}else if(id==='radar'||id==='ofertas'||id==='novidades'){const p=(typeof products!=='undefined'&&products.find(p=>p.url&&(!p.expiresAt||Date.parse(p.expiresAt)>Date.now())))||null;if(p){heading=id==='novidades'?'Produto em destaque':'Sinal captado!';copy=p.name+' — confira preço e disponibilidade no anúncio.';target=p.url;action='Conferir produto'}else{heading='Explore o radar';copy='Novas seleções de tecnologia aparecem na nossa vitrine.'}}else{heading=id==='camera'?'Câmera':id==='fotos'?'Fotos':'Ajustes';copy='Este aplicativo faz parte da experiência visual RADAR TECH.';action='Explorar a loja'}
-kicker.textContent='RADAR TECH / '+id.toUpperCase();title.textContent=heading;body.textContent=copy;link.href=target;link.textContent=action;if(target.startsWith('https://')){link.target='_blank';link.rel='sponsored noopener noreferrer'}else{link.removeAttribute('target');link.removeAttribute('rel')}panel.classList.add('open');island.textContent='● OFERTA'}
-const catalog=document.getElementById('catalogo');const closeCatalog=document.getElementById('rt-catalog-close');const catalogTriggers=document.querySelectorAll('a[href="#catalogo"]');
-function openCatalog(){if(!catalog)return;phone.classList.add('rt-launching');setTimeout(()=>phone.classList.remove('rt-launching'),650);document.body.classList.add('rt-catalog-open');catalog.setAttribute('aria-hidden','false');panel.classList.remove('open');island.textContent='●';requestAnimationFrame(()=>catalog.scrollIntoView({behavior:'smooth',block:'start'}));}
-function hideCatalog(){document.body.classList.remove('rt-catalog-open');catalog?.setAttribute('aria-hidden','true');document.getElementById('rt-device')?.scrollIntoView({behavior:'smooth',block:'center'});}
-if(catalog){document.body.classList.add('rt-catalog-enhanced');catalog.setAttribute('aria-hidden','true');}
-closeCatalog?.addEventListener('click',hideCatalog);
-catalogTriggers.forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')!=='#catalogo')return;e.preventDefault();openCatalog()}));
-phone.addEventListener('click',e=>{const app=e.target.closest('[data-rt-app]');if(app){if(app.dataset.rtApp==='radar'){openCatalog();return}if(app.dataset.rtApp==='instagram'){window.open('https://www.instagram.com/radartech.shop/','_blank','noopener,noreferrer');return}if(app.dataset.rtApp==='facebook'){window.open('https://www.facebook.com/share/1KsPDokSNo/','_blank','noopener,noreferrer');return}show(app.dataset.rtApp,app)}});
-document.getElementById('rt-panel-back').addEventListener('click',()=>{panel.classList.remove('open');island.textContent='●'});
-island.addEventListener('click',openCatalog);swipe.addEventListener('click',openCatalog);
-let start=null;phone.addEventListener('touchstart',e=>{start=e.touches[0].clientY},{passive:true});phone.addEventListener('touchend',e=>{if(start!==null&&start-e.changedTouches[0].clientY>45)openCatalog();start=null},{passive:true});
-phone.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')start=e.clientY});phone.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&start!==null&&start-e.clientY>45)openCatalog();start=null});
-document.getElementById('radar-experience')?.classList.add('rt-ready');
-})();
+import {products} from './catalog-data.js';
+
+const phone = document.querySelector('#rt-device');
+const grid = document.querySelector('#rt-apps');
+const drawerGrid = document.querySelector('#rt-drawer-grid');
+const drawer = document.querySelector('#rt-app-drawer');
+const panel = document.querySelector('#rt-phone-panel');
+const title = document.querySelector('#rt-panel-title');
+const body = document.querySelector('#rt-panel-body');
+const link = document.querySelector('#rt-panel-link');
+const kicker = document.querySelector('#rt-panel-kicker');
+const island = document.querySelector('#rt-island');
+const swipe = document.querySelector('#rt-swipe');
+const homeParts = phone.querySelectorAll('.rt-phone-main,.rt-phone-dock');
+const socialURLs = {instagram:'https://www.instagram.com/radartech.shop/',facebook:'https://www.facebook.com/share/1KsPDokSNo/'};
+const rows = [
+  ['Produtos','radar','#1265ba','◉'],['Ofertas','ofertas','#096579','✦'],['Cupons','cupons','#5933ad','%'],
+  ['Instagram','instagram','#9a306d','◎'],['Novidades','novidades','#126050','◇'],['Facebook','facebook','#174ca7','f'],
+  ['Smartphones','smartphones','#244c92','▯'],['Smartwatches','smartwatches','#593591','◷'],
+  ['Áudio','audio','#12616c','♫'],['Setup gamer','gamer','#513b8f','◆']
+];
+
+function makeApp([label,id,color,symbol]) {
+  const b = document.createElement('button');
+  const ico = document.createElement('span');
+  b.type='button'; b.className='rt-app'; b.dataset.rtApp=id;
+  ico.className='rt-app-icon'; ico.style.setProperty('--app-color',color); ico.setAttribute('aria-hidden','true');
+  ico.textContent=symbol;
+  b.append(ico,document.createTextNode(label));
+  return b;
+}
+rows.slice(0,6).forEach(row=>grid.append(makeApp(row)));
+rows.forEach(row=>drawerGrid.append(makeApp(row)));
+let trigger = null;
+function setView(view) {
+  const apps=view==='drawer', detail=view==='panel';
+  drawer.hidden=!apps; drawer.classList.toggle('open',apps);
+  panel.hidden=!detail; panel.classList.toggle('open',detail);
+  swipe.setAttribute('aria-expanded',String(apps));
+  homeParts.forEach(el=>{el.inert=apps||detail;});
+  island.textContent=detail?'● RADAR':'●';
+}
+function go(hash) {
+  setView('home');
+  if(location.hash===hash) document.querySelector('#catalogo').scrollIntoView({block:'start'});
+  else location.hash=hash;
+}
+function openDrawer() {
+  trigger=swipe; setView('drawer');
+  drawerGrid.querySelector('button')?.focus({preventScroll:true});
+}
+function show(id, app) {
+  if(id==='radar') return go('#catalogo');
+  if(id in socialURLs) {
+    const social=document.createElement('a'); social.href=socialURLs[id];
+    social.target='_blank'; social.rel='noopener noreferrer'; social.click(); return;
+  }
+  if(['smartphones','smartwatches','audio'].includes(id)) return go('#categoria/'+id);
+  if(id==='gamer') return go('#colecao/gamer');
+  trigger=app;
+  const [heading, copy, target, action] = id==='cupons' ?
+    ['Cupons','Nenhum cupom confirmado no momento. Veja as novidades do radar.','#cupons','Ver área de cupons'] : id==='novidades' ?
+    ['Novidades','Explore os lançamentos conforme forem adicionados à curadoria.','#colecao/lancamentos','Ver lançamentos'] :
+    ['Radar de ofertas',products.length ? 'Descubra a curadoria. Confira preço e disponibilidade na loja parceira.' : 'Novas seleções aparecem na nossa vitrine.','#ofertas','Explorar ofertas'];
+  kicker.textContent='RADAR TECH / '+id.toUpperCase();
+  title.textContent=heading; body.textContent=copy; link.href=target; link.textContent=action;
+  setView('panel'); link.focus({preventScroll:true});
+}
+function goHome() {
+  setView('home');
+  (trigger && !trigger.closest('[hidden]') ? trigger : swipe).focus({preventScroll:true});
+}
+phone.addEventListener('click', e=>{
+  const app=e.target.closest('[data-rt-app]');
+  if(app) show(app.dataset.rtApp,app);
+});
+phone.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && (!panel.hidden||!drawer.hidden)) {e.preventDefault();goHome();}
+});
+link.addEventListener('click',()=>setView('home'));
+document.querySelector('#rt-panel-back').addEventListener('click',goHome);
+document.querySelector('#rt-drawer-back').addEventListener('click',goHome);
+island.addEventListener('click',()=>go('#catalogo'));
+swipe.addEventListener('click',()=>drawer.hidden?openDrawer():goHome());
+let start=null;
+phone.addEventListener('touchstart',e=>{if(panel.hidden&&drawer.hidden)start=e.touches[0].clientY;},{passive:true});
+phone.addEventListener('touchend',e=>{if(start!==null&&start-e.changedTouches[0].clientY>45)openDrawer();start=null;},{passive:true});
+phone.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+phone.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&panel.hidden&&drawer.hidden)start=e.clientY;});
+phone.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&start!==null&&start-e.clientY>45)openDrawer();start=null;});
+document.querySelector('#radar-experience').classList.add('rt-ready');
