@@ -22,3 +22,14 @@
 .rt-hint{font-size:12px;letter-spacing:.04em}
 @media(max-width:760px){.rt-device-zone{min-height:650px}.rt-device.rt-phone{width:min(80vw,300px)}}
 @media(prefers-reduced-motion:reduce){.rt-phone-panel{transition:none!important}}
+
+/* Layout refinement: keep hero heading and phone in separate visual rows on mobile. */
+@media(max-width:760px){
+ .rt-experience{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:22px!important;padding:42px 20px 50px!important;overflow:hidden}
+ .rt-copy{width:100%!important;max-width:100%!important;position:relative;z-index:2}
+ .rt-copy h1{font-size:clamp(54px,15vw,96px)!important;line-height:.93!important;overflow-wrap:normal}
+ .rt-device-zone{width:100%;min-height:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 0 0!important;gap:16px;position:relative;z-index:1}
+ .rt-device.rt-phone{flex:none;width:min(74vw,280px)!important;margin:0 auto!important;transform:none!important}
+ .rt-hint{position:static!important;text-align:center;max-width:290px;line-height:1.5}
+}
+@media(min-width:761px){.rt-experience{column-gap:clamp(28px,5vw,90px)!important}.rt-device-zone{padding-top:35px}.rt-device.rt-phone{width:min(100%,290px)!important}}
