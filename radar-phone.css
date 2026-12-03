@@ -92,3 +92,19 @@
 /* Remove date/time widget from the phone home screen as requested. */
 .rt-phone-widget{display:none!important}
 .rt-phone-main{padding-top:48px}
+
+/* Keep the bottom app dock fully inside the phone at narrow viewport sizes. */
+#radar-experience .rt-device.rt-phone,
+#radar-experience .rt-phone-screen{box-sizing:border-box!important}
+#radar-experience .rt-phone-screen{min-height:0!important;padding-bottom:12px!important}
+#radar-experience .rt-phone-main{min-height:0!important;gap:10px!important;padding-top:20px!important}
+#radar-experience .rt-phone-dock{flex-shrink:0!important;margin-top:8px!important;padding:8px 7px!important}
+#radar-experience .rt-home-indicator{flex-shrink:0!important;margin-top:9px!important}
+#radar-experience .rt-phone-status{flex-shrink:0!important}
+@media(max-width:380px){
+ #radar-experience .rt-phone-main{padding-top:12px!important;gap:7px!important}
+ #radar-experience .rt-app-grid{gap:9px 6px!important;padding-bottom:4px!important}
+ #radar-experience .rt-app-icon{width:42px!important;height:42px!important}
+ #radar-experience .rt-phone-dock{margin-top:5px!important;padding:6px!important}
+ #radar-experience .rt-phone-dock .rt-app-icon{width:40px!important;height:40px!important}
+}
