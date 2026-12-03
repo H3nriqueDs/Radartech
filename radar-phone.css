@@ -74,3 +74,8 @@
 #radar-experience .rt-copy{width:100%!important;max-width:none!important;align-self:stretch!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;text-align:right!important}
 #radar-experience .rt-copy h1{width:auto!important;max-width:100%!important;margin:0!important;text-align:right!important;align-self:flex-end!important}
 @media(max-width:760px){#radar-experience .rt-copy{justify-content:flex-end!important;padding-right:0!important}#radar-experience .rt-copy h1{text-align:right!important;font-size:clamp(42px,11vw,76px)!important}}
+
+/* Corrected placement: headline on LEFT, interactive phone centered below. */
+#radar-experience .rt-copy{justify-content:flex-start!important;text-align:left!important;align-items:flex-start!important}
+#radar-experience .rt-copy h1{margin:0 auto 0 0!important;text-align:left!important;align-self:flex-start!important}
+@media(max-width:760px){#radar-experience .rt-copy{justify-content:flex-start!important}#radar-experience .rt-copy h1{text-align:left!important}}
