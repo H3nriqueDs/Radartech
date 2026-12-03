@@ -1,0 +1,4 @@
+# Para funcionar neste host, publicar em https://h3nriqueds.github.io/robots.txt.
+User-agent: *
+Allow: /Radartech/
+Sitemap: https://h3nriqueds.github.io/Radartech/sitemap.xml
