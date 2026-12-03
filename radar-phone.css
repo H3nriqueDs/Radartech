@@ -1,0 +1,24 @@
+/* RADAR PHONE — independent, scoped styles */
+.rt-experience{grid-template-columns:minmax(0,1fr) minmax(290px,48%)}
+.rt-device-zone{min-height:600px;touch-action:pan-y}
+.rt-device.rt-phone{transform:none;width:min(100%,310px);aspect-ratio:310/625;filter:drop-shadow(18px 28px 25px #0005);background:#0a0d14;border:7px solid #424952;border-radius:49px;padding:7px;overflow:hidden;box-shadow:inset 0 0 0 2px #a6acb4}
+.rt-phone-screen{height:100%;position:relative;overflow:hidden;border-radius:37px;color:white;background:radial-gradient(ellipse at 70% 25%,#2962b4 0%,transparent 45%),linear-gradient(145deg,#111b3c,#080d1e 65%,#182c56);display:flex;flex-direction:column;padding:13px 15px 14px}
+.rt-phone-status{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;position:relative;z-index:5}
+.rt-island{border:0;background:#030406;color:#74eaff;border-radius:24px;width:98px;height:28px;display:grid;place-items:center;font-size:9px;letter-spacing:.05em;cursor:pointer}
+.rt-phone-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-top:46px}
+.rt-phone-brand{text-align:center}.rt-phone-brand strong{display:block;font-size:23px;letter-spacing:.12em}.rt-phone-brand span{display:block;font-size:11px;color:#c6d8ee;margin-top:8px}
+.rt-app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
+.rt-app{background:none;border:0;color:#fff;font:inherit;font-size:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.rt-app-icon{width:47px;height:47px;border-radius:13px;display:grid;place-items:center;background:var(--app-color,#1478bc);font-size:23px;box-shadow:0 4px 12px #0004}
+.rt-phone-dock{background:#ffffff26;border:1px solid #ffffff24;border-radius:22px;padding:11px 8px;display:flex;justify-content:space-around;margin-top:15px}
+.rt-phone-dock .rt-app-icon{width:45px;height:45px}
+.rt-home-indicator{display:block;align-self:center;width:100px;height:5px;background:#fff;border-radius:8px;border:0;cursor:pointer;margin-top:13px;touch-action:none}
+.rt-phone-panel{position:absolute;inset:43px 0 0;background:linear-gradient(160deg,#101b35,#070d1b);border-radius:28px 28px 0 0;padding:24px 18px;transform:translateY(110%);transition:transform .42s cubic-bezier(.2,.8,.2,1);z-index:4;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.rt-phone-panel.open{transform:translateY(0)}
+.rt-phone-panel h3{margin:0;font-size:21px}.rt-phone-panel p{font-size:13px;line-height:1.55;color:#c6d6e7;margin:0}
+.rt-phone-action{display:block;text-align:center;text-decoration:none;border:0;border-radius:11px;background:#5ceafa;color:#07131d;font-weight:800;font-size:13px;padding:13px;cursor:pointer}
+.rt-phone-back{background:transparent;color:#d8f8ff;border:1px solid #476278;border-radius:10px;padding:10px;cursor:pointer}
+.rt-phone-badge{font-size:11px;color:#74eaff;letter-spacing:.14em;font-weight:800}
+.rt-hint{font-size:12px;letter-spacing:.04em}
+@media(max-width:760px){.rt-device-zone{min-height:650px}.rt-device.rt-phone{width:min(80vw,300px)}}
+@media(prefers-reduced-motion:reduce){.rt-phone-panel{transition:none!important}}
