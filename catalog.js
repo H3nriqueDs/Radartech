@@ -139,7 +139,7 @@ export function mountCatalog(root) {
       </div>
       <div class="cat-result-meta"><p data-count role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="cat-reset" data-reset hidden>Limpar filtros</button></div>
       <div class="cat-product-grid" data-results></div>
-      <p class="cat-disclosure">Publicidade: a RADAR TECH pode receber comissão pelas compras feitas pelos links de afiliados. Quando aplicável, isso não gera custo adicional. Preço e disponibilidade são definidos pela loja parceira.</p>
+      <p class="cat-disclosure">Publicidade: a VORTEKZA pode receber comissão pelas compras feitas pelos links de afiliados. Quando aplicável, isso não gera custo adicional. Preço e disponibilidade são definidos pela loja parceira.</p>
       <p class="cat-toast" data-notify role="status" aria-live="polite"></p>
     </div>`;
 
@@ -240,7 +240,7 @@ export function mountCatalog(root) {
       const p=products.find(x=>x.id===d.share);if(!p) return;
       const url=shareUrl(p.id);
       if(navigator.share) {
-        try{await navigator.share({title:p.name,text:'Confira na RADAR TECH',url});return;}
+        try{await navigator.share({title:p.name,text:'Confira na VORTEKZA',url});return;}
         catch(err){if(err.name==='AbortError') return;}
       }
       try { await navigator.clipboard.writeText(url); button.classList.add('cat-copied'); notify('Link do produto copiado.'); setTimeout(()=>button.classList.remove('cat-copied'),1400); }
