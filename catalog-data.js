@@ -21,7 +21,7 @@ export const collections = [
   { id:'custo-beneficio', label:'Melhores custos-benefícios' },
   { id:'lancamentos', label:'Lançamentos' },
   { id:'gamer', label:'Seleção gamer' },
-  { id:'escolhas', label:'Escolhas da RADAR TECH' }
+  { id:'escolhas', label:'Escolhas da VORTEKZA' }
 ];
 
 export const platforms = {

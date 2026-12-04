@@ -62,7 +62,7 @@ function show(id, app) {
     ['Cupons','Nenhum cupom confirmado no momento. Veja as novidades do radar.','#cupons','Ver área de cupons'] : id==='novidades' ?
     ['Novidades','Explore os lançamentos conforme forem adicionados à curadoria.','#colecao/lancamentos','Ver lançamentos'] :
     ['Radar de ofertas',products.length ? 'Descubra a curadoria. Confira preço e disponibilidade na loja parceira.' : 'Novas seleções aparecem na nossa vitrine.','#ofertas','Explorar ofertas'];
-  kicker.textContent='RADAR TECH / '+id.toUpperCase();
+  kicker.textContent='VORTEKZA / '+id.toUpperCase();
   title.textContent=heading; body.textContent=copy; link.href=target; link.textContent=action;
   setView('panel'); link.focus({preventScroll:true});
 }

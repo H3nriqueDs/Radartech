@@ -1,24 +1,24 @@
 /* RADAR PHONE — independent, scoped styles */
 .rt-experience{grid-template-columns:minmax(0,1fr) minmax(290px,48%)}
 .rt-device-zone{min-height:600px;touch-action:pan-y}
-.rt-device.rt-phone{transform:none;width:min(100%,310px);aspect-ratio:310/625;filter:drop-shadow(18px 28px 25px #0005);background:#0a0d14;border:7px solid #424952;border-radius:49px;padding:7px;overflow:hidden;box-shadow:inset 0 0 0 2px #a6acb4}
-.rt-phone-screen{height:100%;position:relative;overflow:hidden;border-radius:37px;color:white;background:radial-gradient(ellipse at 70% 25%,#2962b4 0%,transparent 45%),linear-gradient(145deg,#111b3c,#080d1e 65%,#182c56);display:flex;flex-direction:column;padding:13px 15px 14px}
+.rt-device.rt-phone{transform:none;width:min(100%,310px);aspect-ratio:310/625;filter:drop-shadow(18px 28px 25px #0005);background:#09080e;border:7px solid #424952;border-radius:49px;padding:7px;overflow:hidden;box-shadow:inset 0 0 0 2px #a6acb4}
+.rt-phone-screen{height:100%;position:relative;overflow:hidden;border-radius:37px;color:white;background:radial-gradient(ellipse at 70% 25%,#5333aa 0%,transparent 45%),linear-gradient(145deg,#160e29,#0b0714 65%,#2b1c52);display:flex;flex-direction:column;padding:13px 15px 14px}
 .rt-phone-status{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;position:relative;z-index:5}
-.rt-island{border:0;background:#030406;color:#74eaff;border-radius:24px;width:98px;height:28px;display:grid;place-items:center;font-size:9px;letter-spacing:.05em;cursor:pointer}
+.rt-island{border:0;background:#030204;color:#977ef5;border-radius:24px;width:98px;height:28px;display:grid;place-items:center;font-size:9px;letter-spacing:.05em;cursor:pointer}
 .rt-phone-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-top:46px}
-.rt-phone-brand{text-align:center}.rt-phone-brand strong{display:block;font-size:23px;letter-spacing:.12em}.rt-phone-brand span{display:block;font-size:11px;color:#c6d8ee;margin-top:8px}
+.rt-phone-brand{text-align:center}.rt-phone-brand strong{display:block;font-size:23px;letter-spacing:.12em}.rt-phone-brand span{display:block;font-size:11px;color:#d2c9eb;margin-top:8px}
 .rt-app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
 .rt-app{background:none;border:0;color:#fff;font:inherit;font-size:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
-.rt-app-icon{width:47px;height:47px;border-radius:13px;display:grid;place-items:center;background:var(--app-color,#1478bc);font-size:23px;box-shadow:0 4px 12px #0004}
+.rt-app-icon{width:47px;height:47px;border-radius:13px;display:grid;place-items:center;background:var(--app-color,#4320b0);font-size:23px;box-shadow:0 4px 12px #0004}
 .rt-phone-dock{background:#ffffff26;border:1px solid #ffffff24;border-radius:22px;padding:11px 8px;display:flex;justify-content:space-around;margin-top:15px}
 .rt-phone-dock .rt-app-icon{width:45px;height:45px}
 .rt-home-indicator{display:block;align-self:center;width:100px;height:5px;background:#fff;border-radius:8px;border:0;cursor:pointer;margin-top:13px;touch-action:none}
-.rt-phone-panel{position:absolute;inset:43px 0 0;background:linear-gradient(160deg,#101b35,#070d1b);border-radius:28px 28px 0 0;padding:24px 18px;transform:translateY(110%);transition:transform .42s cubic-bezier(.2,.8,.2,1);z-index:4;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.rt-phone-panel{position:absolute;inset:43px 0 0;background:linear-gradient(160deg,#140d24,#0a0612);border-radius:28px 28px 0 0;padding:24px 18px;transform:translateY(110%);transition:transform .42s cubic-bezier(.2,.8,.2,1);z-index:4;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
 .rt-phone-panel.open{transform:translateY(0)}
-.rt-phone-panel h3{margin:0;font-size:21px}.rt-phone-panel p{font-size:13px;line-height:1.55;color:#c6d6e7;margin:0}
-.rt-phone-action{display:block;text-align:center;text-decoration:none;border:0;border-radius:11px;background:#5ceafa;color:#07131d;font-weight:800;font-size:13px;padding:13px;cursor:pointer}
-.rt-phone-back{background:transparent;color:#d8f8ff;border:1px solid #476278;border-radius:10px;padding:10px;cursor:pointer}
-.rt-phone-badge{font-size:11px;color:#74eaff;letter-spacing:.14em;font-weight:800}
+.rt-phone-panel h3{margin:0;font-size:21px}.rt-phone-panel p{font-size:13px;line-height:1.55;color:#d0c8e5;margin:0}
+.rt-phone-action{display:block;text-align:center;text-decoration:none;border:0;border-radius:11px;background:#8267ef;color:#0a0614;font-weight:800;font-size:13px;padding:13px;cursor:pointer}
+.rt-phone-back{background:transparent;color:#e2dbfc;border:1px solid #554a75;border-radius:10px;padding:10px;cursor:pointer}
+.rt-phone-badge{font-size:11px;color:#977ef5;letter-spacing:.14em;font-weight:800}
 .rt-hint{font-size:12px;letter-spacing:.04em}
 @media(max-width:760px){.rt-device-zone{min-height:650px}.rt-device.rt-phone{width:min(80vw,300px)}}
 @media(prefers-reduced-motion:reduce){.rt-phone-panel{transition:none!important}}
@@ -37,9 +37,9 @@
 /* Expandable product radar: existing filters and affiliate cards remain intact. */
 .rt-catalog-enhanced #catalogo{display:none}
 .rt-catalog-enhanced.rt-catalog-open #catalogo{display:block;animation:rt-catalog-reveal .45s ease both;scroll-margin-top:15px}
-.rt-catalog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;font-size:11px;letter-spacing:.12em;color:#7bdfea;font-weight:800}
-#rt-catalog-close{border:1px solid #42768c;background:#102638;color:#e6faff;border-radius:10px;padding:12px 16px;cursor:pointer;font:600 13px system-ui,sans-serif;letter-spacing:0}
-#rt-catalog-close:hover,#rt-catalog-close:focus-visible{background:#18415a;outline:2px solid #6ce6f5;outline-offset:2px}
+.rt-catalog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;font-size:11px;letter-spacing:.12em;color:#9683e2;font-weight:800}
+#rt-catalog-close{border:1px solid #564787;background:#140e26;color:#ece8fd;border-radius:10px;padding:12px 16px;cursor:pointer;font:600 13px system-ui,sans-serif;letter-spacing:0}
+#rt-catalog-close:hover,#rt-catalog-close:focus-visible{background:#2a1d55;outline:2px solid #8d76eb;outline-offset:2px}
 @keyframes rt-catalog-reveal{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.rt-catalog-enhanced.rt-catalog-open #catalogo{animation:none}}
 
@@ -49,7 +49,7 @@
 .rt-experience .rt-copy h1{font-size:clamp(48px,10vw,108px)!important;line-height:1.02!important;margin:14px 0!important;white-space:normal}
 .rt-experience .rt-copy p{margin-left:auto;margin-right:auto;max-width:560px}
 .rt-experience .rt-copy a{margin-top:18px}
-.rt-touch-invite{font-size:14px!important;font-weight:700!important;letter-spacing:.01em!important;color:#245b83!important;margin:22px auto 0!important;max-width:500px!important}
+.rt-touch-invite{font-size:14px!important;font-weight:700!important;letter-spacing:.01em!important;color:#3f2b7c!important;margin:22px auto 0!important;max-width:500px!important}
 .rt-experience .rt-device-zone{width:100%!important;min-height:0!important;padding:10px 0 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:18px!important}
 .rt-experience .rt-device.rt-phone{width:min(72vw,290px)!important;max-width:290px!important;margin:0 auto!important;transform:none!important}
 .rt-experience .rt-hint{position:static!important;text-align:center!important;max-width:420px!important;line-height:1.5!important}
@@ -62,8 +62,8 @@
 .rt-experience .rt-device-zone{padding:clamp(42px,7vw,90px) 0 0!important;gap:0!important;overflow:visible!important}
 .rt-experience .rt-device.rt-phone{position:relative!important;z-index:2!important;margin:0 auto!important}
 .rt-experience .rt-hint{position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;margin:34px auto 0!important;padding:0 12px!important;max-width:460px!important;line-height:1.45!important;text-align:center!important;letter-spacing:normal!important}
-.rt-hint-title{font-size:clamp(15px,2.5vw,18px);font-weight:750;color:#1c293a;letter-spacing:.01em}
-.rt-hint-subtitle{font-size:clamp(12px,2vw,14px);font-weight:450;color:#53606c;letter-spacing:0}
+.rt-hint-title{font-size:clamp(15px,2.5vw,18px);font-weight:750;color:#1b1628;letter-spacing:.01em}
+.rt-hint-subtitle{font-size:clamp(12px,2vw,14px);font-weight:450;color:#5a556a;letter-spacing:0}
 @media(max-width:760px){.rt-experience{padding:35px 20px 48px!important}.rt-experience .rt-copy h1{font-size:clamp(46px,12vw,80px)!important}.rt-experience .rt-device-zone{padding-top:58px!important}.rt-experience .rt-hint{margin-top:36px!important}}
 
 /* RADAR TECH heading remains on the left; phone stays centered. */
@@ -82,9 +82,9 @@
 
 /* Concept: streamlined premium smartphone home screen */
 #radar-experience .rt-copy h1{display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:max-content!important;max-width:100%!important;line-height:.9!important;font-size:clamp(48px,9vw,100px)!important}#radar-experience .rt-copy h1 span{font-size:1.28em!important;line-height:.94!important}
-.rt-phone-screen{background:radial-gradient(ellipse at 78% 20%,#9b60ff88,transparent 44%),radial-gradient(ellipse at 12% 78%,#00bfff88,transparent 48%),linear-gradient(145deg,#07132d,#15275c 55%,#080d27)}
-.rt-phone-main{padding-top:28px;justify-content:space-between}.rt-phone-widget{display:flex;flex-direction:column;padding:14px 5px;text-shadow:0 3px 10px #0006}.rt-phone-widget span{font-size:10px;letter-spacing:.16em;color:#cdeeff}.rt-phone-widget strong{font-size:48px;font-weight:300;letter-spacing:-.08em;line-height:1.25}.rt-phone-widget small{font-size:11px;color:#e6f5ff}
-.rt-app-grid{margin-top:auto;gap:18px 9px;padding-bottom:10px}.rt-app{font-size:10px;transition:transform .18s ease}.rt-app:active{transform:scale(.9)}.rt-app-icon{width:49px;height:49px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(150deg,#ffffff65,transparent 50%),var(--app-color,#1478bc);box-shadow:inset 0 1px 2px #ffffff99,inset 0 -3px 8px #0003,0 7px 15px #0006}.rt-app-icon:after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,#ffffff40,transparent 48%);pointer-events:none}.rt-glyph{font-size:25px;font-weight:700;filter:drop-shadow(0 2px 3px #0004)}.rt-app[data-rt-app=instagram] .rt-app-icon{background:linear-gradient(35deg,#ffb23f,#ee3a80 50%,#7340eb)}.rt-app[data-rt-app=radar] .rt-app-icon{background:radial-gradient(circle,#7dfaff 0 8%,#0674e8 11% 28%,#101e62 31% 44%,#05c3ff 47% 52%,#17327f 55%)}
+.rt-phone-screen{background:radial-gradient(ellipse at 78% 20%,#9b60ff88,transparent 44%),radial-gradient(ellipse at 12% 78%,#4312ed88,transparent 48%),linear-gradient(145deg,#0e071e,#2c1a57 55%,#0d071b)}
+.rt-phone-main{padding-top:28px;justify-content:space-between}.rt-phone-widget{display:flex;flex-direction:column;padding:14px 5px;text-shadow:0 3px 10px #0006}.rt-phone-widget span{font-size:10px;letter-spacing:.16em;color:#dbd0fc}.rt-phone-widget strong{font-size:48px;font-weight:300;letter-spacing:-.08em;line-height:1.25}.rt-phone-widget small{font-size:11px;color:#ede8fd}
+.rt-app-grid{margin-top:auto;gap:18px 9px;padding-bottom:10px}.rt-app{font-size:10px;transition:transform .18s ease}.rt-app:active{transform:scale(.9)}.rt-app-icon{width:49px;height:49px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(150deg,#ffffff65,transparent 50%),var(--app-color,#4320b0);box-shadow:inset 0 1px 2px #ffffff99,inset 0 -3px 8px #0003,0 7px 15px #0006}.rt-app-icon:after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,#ffffff40,transparent 48%);pointer-events:none}.rt-glyph{font-size:25px;font-weight:700;filter:drop-shadow(0 2px 3px #0004)}.rt-app[data-rt-app=instagram] .rt-app-icon{background:linear-gradient(35deg,#ffb23f,#ee3a80 50%,#7340eb)}.rt-app[data-rt-app=radar] .rt-app-icon{background:radial-gradient(circle,#9c86f6 0 8%,#4816d8 11% 28%,#2b165c 31% 44%,#4617ed 47% 52%,#381e78 55%)}
 .rt-phone-dock{background:#ffffff38;border:1px solid #ffffff52;backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffff45,0 8px 20px #0003}
 .rt-phone-panel{transform:scale(.08);transform-origin:var(--origin-x,50%) var(--origin-y,70%);opacity:0;pointer-events:none;transition:transform .48s cubic-bezier(.18,.84,.2,1),opacity .28s ease}.rt-phone-panel.open{transform:scale(1);opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.rt-phone-panel{transition:none!important}.rt-app{transition:none!important}}
@@ -110,7 +110,7 @@
 }
 
 /* Phone application surfaces are independent of the always-visible catalog. */
-.rt-screen-caption{margin:22px 0 0;font-size:.63rem;line-height:1.45;letter-spacing:.14em;color:#e0f2ff;text-transform:uppercase}
+.rt-screen-caption{margin:22px 0 0;font-size:.63rem;line-height:1.45;letter-spacing:.14em;color:#e9e2fd;text-transform:uppercase}
 .rt-screen-caption b,.rt-screen-caption span{display:block}
 .rt-screen-caption b{font-size:1.25rem;color:#fff;letter-spacing:.06em}
 .rt-app-drawer .rt-app-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 4px;margin:0;padding:0}
