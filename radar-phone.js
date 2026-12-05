@@ -12,7 +12,7 @@ const kicker = document.querySelector('#rt-panel-kicker');
 const island = document.querySelector('#rt-island');
 const swipe = document.querySelector('#rt-swipe');
 const homeParts = phone.querySelectorAll('.rt-phone-main,.rt-phone-dock');
-const socialURLs = {instagram:'https://www.instagram.com/radartech.shop/',facebook:'https://www.facebook.com/share/1KsPDokSNo/'};
+const socialURLs = {instagram:'https://www.instagram.com/vortekza/',facebook:'https://www.facebook.com/share/1KsPDokSNo/'};
 const rows = [
   ['Produtos','radar','#1265ba','◉'],['Ofertas','ofertas','#096579','✦'],['Cupons','cupons','#5933ad','%'],
   ['Instagram','instagram','#9a306d','◎'],['Novidades','novidades','#126050','◇'],['Facebook','facebook','#174ca7','f'],
